@@ -1,0 +1,133 @@
+/* Full page background with blur */
+.employee-form-page {
+  min-height: 100vh;
+  background: url('../assets/image13.jpg') center/cover no-repeat;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  position: relative;
+  /* needed for ::before positioning */
+  overflow: hidden;
+  /* prevent pseudo from leaking */
+}
+
+/* Blurred background layer */
+.employee-form-page::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('../assets/image13.jpg') center/cover no-repeat;
+  filter: blur(5px);
+  /* adjust blur strength */
+  transform: scale(1.1);
+  /* prevents edge cut-off after blur */
+  z-index: 0;
+}
+
+/* Add logo overlay */
+.employee-form-page::after {
+  content: "";
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  width: 220px;
+  height: 65px;
+  background: url('../assets/RedcloudLOGO.png') no-repeat center/contain;
+  opacity: 0.9;
+  cursor: pointer;
+  z-index: 1;
+}
+
+/* Form container stays above blur */
+.employee-form-container {
+  position: relative;
+  z-index: 2;
+  max-width: 500px;
+  width: 100%;
+  padding: 20px;
+  border-radius: 20px;
+  background: rgba(159, 203, 219, 0.85);
+  /* semi-transparent for better effect */
+  backdrop-filter: blur(5px);
+  /* subtle glass effect */
+  box-shadow: 0 8px 20px rgba(159, 203, 219, 0.9);
+  /* pastel blue shadow */
+}
+
+
+/* .form-logo {
+   width: 225px;
+  margin-left: 1px;
+  margin-top: 1px;
+  height: 65px;
+} */
+
+
+
+
+/* Make form labels black */
+.employee-form-container .ant-form-item-label>label {
+  color: #000000 !important;
+  font-weight: 500;
+  /* optional: make it slightly bold */
+}
+
+.employee-info-box {
+  margin-bottom: 20px;
+  padding: 12px;
+  background: white;
+  border-radius: 6px;
+  border: 1px solid #ddd;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.employee-form-title {
+  font-weight: 600;
+  font-size: 25px !important;
+  /* margin-bottom: 10px !important; */
+  color: #004e92 !important;
+}
+
+.employee-form-subtitle {
+  text-align: center;
+  margin-bottom: 2px !important;
+  color: #666;
+  font-size: 14px;
+}
+
+.employee-form-loading {
+  text-align: center;
+  padding: 50px 0;
+}
+
+/* Dark pastel blue button centered */
+.employee-form-container .ant-btn-primary {
+  width: 40%;
+  height: 40px;
+  background-color: #046084; /* dark pastel blue */
+  border-color: #4a90e2;
+  color: #fff;
+  font-weight: 500;
+  transition: all 0.3s ease;
+  display: block;        /* make it a block element */
+  margin: 0 auto;        /* center horizontally */
+}
+
+/* Hover or focus state */
+.employee-form-container .ant-btn-primary:hover,
+.employee-form-container .ant-btn-primary:focus {
+  background-color: #3a7ac1; /* slightly darker blue */
+  border-color: #3a7ac1;
+}
+
+/* Click/pressed state */
+.employee-form-container .ant-btn-primary:active {
+  background-color: #2f7a52; /* dark green when clicked */
+  border-color: #2f7a52;
+  color: #fff;
+}

@@ -1,0 +1,91 @@
+.login-container {
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  /* background: linear-gradient(135deg, #002f4b, #004e92); */
+  /* background-color: white; */
+    background: url('../assets/image12.jpg') center/cover no-repeat;
+  padding: 20px;
+}
+
+.login-box {
+  /* background: #175070;    */
+   background: linear-gradient(135deg, #003f64, #0156a1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 15px;
+  padding: 40px 50px;
+  width: 500px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+}
+
+
+/* ✅ Logo styling */
+.login-logo {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 240px;   
+  height: 70px;
+  z-index: 10;
+}
+
+.login-title {
+  font-family: 'Playfair Display', serif; 
+  letter-spacing: 1px;
+  text-align: center;
+  margin-bottom: 25px;
+  color: white !important; /* White color for Login title */
+}
+
+/* Labels for Username and Password */
+.ant-form-item-label > label {
+  color: white !important; /* White color for labels */
+  font-size: 15px !important;
+}
+
+/* Input fields background and text */
+.ant-input,
+.ant-input-password {
+  border: none;
+  color: black; /* User-typed input text in white */
+}
+
+/* Placeholder text in black */
+.ant-input::placeholder,
+.ant-input-password::placeholder {
+  color: black !important;
+  opacity: 1; /* Ensures full opacity for placeholder */
+}
+
+/* Focus styles */
+.ant-input:focus,
+.ant-input-password:focus {
+  color: black;
+  box-shadow: none;
+  border-color: #40a9ff;
+}
+
+/* Button styles remain same */
+.ant-btn-primary {
+  background-color: #1890ff;
+  border: none;
+}
+
+.ant-btn-primary:hover {
+  background-color: #40a9ff;
+}
+
+.loginpage-login-btn {
+  width: 120px;              /* smaller width */
+  display: block;
+  margin: 0 auto;            /* center align */
+  background-color: #00c6ff;
+  border: none;
+  height: 35px;
+}
+
+.loginpage-login-btn:hover {
+  background-color: #009edb;
+}

@@ -1,0 +1,111 @@
+.dashboard-page {
+  min-height: 100vh;
+  background-color: #f4f8fc;
+  font-family: "Segoe UI", Tahoma, sans-serif;
+}
+
+/* 🟦 Welcome Header */
+.dashboard-welcome-header {
+  /* background-color: #3f87f5; */
+  color: #0156a1;
+  padding: 20px 40px;
+  text-align: left;
+  box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dashboard-welcome-header h1 {
+  font-size: 28px;
+  margin-bottom: 5px;
+}
+
+.dashboard-welcome-header p {
+  font-size: 16px;
+  margin: 0;
+}
+
+.emp-name {
+  font-weight: bold;
+}
+
+/* 🧑 Employee Info Section */
+.employee-info-section {
+  padding: 15px 40px 0 40px; /* 👈 bottom padding set to 0 */
+  display: flex;
+  justify-content: flex-start;
+}
+
+.employee-info-card {
+  display: flex;
+  align-items: center;
+  background: white;
+  padding: 15px 25px;
+  border-radius: 10px;
+  box-shadow: 0px 2px 8px rgba(0, 0, 0, 0.1);
+  width: 100%;
+}
+
+.employee-icon {
+  font-size: 40px;
+  color: #3f87f5;
+  margin-right: 15px;
+}
+
+.employee-name {
+  font-size: 18px;
+  margin: 0;
+}
+
+.employee-id {
+  font-size: 14px;
+  color: #555;
+  margin-top: 3px;
+}
+
+/* 🗓️ Calendar + Holidays Layout */
+.dashboard-main-content {
+  display: flex;
+  gap: 20px;
+  padding: 20px 40px;
+  flex-wrap: wrap;
+}
+
+.calendar-section {
+  flex: 1;
+  min-width: 300px;
+}
+
+.holidays-section {
+  flex: 1;
+  min-width: 280px;
+}
+
+.holiday-item {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.holiday-name {
+  font-weight: 500;
+}
+
+.holiday-date {
+  color: #555;
+  font-size: 14px;
+}
+
+/* 🧭 Responsive */
+@media (max-width: 768px) {
+  .dashboard-main-content {
+    flex-direction: column;
+  }
+
+  .employee-info-section {
+    justify-content: center;
+  }
+
+  .employee-info-card {
+    max-width: 100%;
+    justify-content: center;
+  }
+}

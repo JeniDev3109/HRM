@@ -1,0 +1,76 @@
+.inbox-container {
+  padding: 20px;
+  font-family: Arial, sans-serif;
+}
+
+.inbox-logo {
+  width: 200px;
+  /* margin-right: auto; */
+  /* margin-left: 5px;
+  margin-top: 5px; */
+  height: 60px;
+}
+
+.inbox-message {
+  color: green;
+  margin-bottom: 15px;
+}
+
+.inbox-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.inbox-table th,
+.inbox-table td {
+  border: 1px solid #ddd;
+  padding: 10px;
+  text-align: center;
+}
+
+.inbox-table th {
+  background-color: #f4f4f4;
+}
+
+.status.pending {
+  color: orange;
+  font-weight: bold;
+}
+
+.status.approved {
+  color: green;
+  font-weight: bold;
+}
+
+.status.rejected {
+  color: red;
+  font-weight: bold;
+}
+
+.approve-btn {
+  background-color: #28a745;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.reject-btn {
+  background-color: #dc3545;
+  color: white;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+
+.approve-btn:hover {
+  background-color: #218838;
+}
+
+.reject-btn:hover {
+  background-color: #c82333;
+}

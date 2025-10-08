@@ -1,0 +1,42 @@
+/* src/Css/EmployeeProfile.css */
+
+.employee-profile-container {
+  padding: 20px;
+}
+
+.profile-header {
+  margin-bottom: 20px;
+}
+
+.profile-header-content {
+  display: flex;
+  align-items: center;
+}
+
+.profile-left {
+  flex: 0 0 120px;
+  margin-right: 20px;
+}
+
+.profile-img {
+  width: 100px;
+  height: 100px;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+.profile-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.profile-right p {
+  margin: 4px 0;
+  font-size: 16px;
+}
+
+.profile-tabs-card {
+  margin-top: 20px;
+}

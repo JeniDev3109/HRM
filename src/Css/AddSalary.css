@@ -1,0 +1,94 @@
+.excel-wrapper {
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  background: #ffffff;
+  border-radius: 12px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.excel-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+
+.excel-table th,
+.excel-table td {
+  border: 1px solid #d1d5db;
+  padding: 10px;
+  font-size: 14px;
+  text-align: left;
+}
+
+.excel-table th {
+  background: #f3f4f6;
+  font-weight: 600;
+  color: #111827;
+}
+
+.excel-section-title {
+  background: #2563eb;
+  color: white;
+  text-align: center;
+  font-size: 15px;
+  font-weight: bold;
+}
+
+.excel-table input {
+  width: 100%;
+  padding: 6px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.excel-table input:focus {
+  outline: none;
+  border-color: #2563eb;
+  box-shadow: 0 0 5px #93c5fd;
+}
+
+.excel-submit-btn {
+  display: block;
+  margin: 15px auto;
+  padding: 12px 20px;
+  background: linear-gradient(to right, #2563eb, #1d4ed8);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.excel-submit-btn:hover {
+  background: linear-gradient(to right, #1d4ed8, #1e40af);
+  transform: scale(1.03);
+}
+
+.excel-side-by-side {
+  display: flex;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.excel-table.half {
+  flex: 1;
+}
+
+.excel-table.summary th {
+  width: 40%;
+  background: #f3f4f6;
+}
+.excel-table.summary td {
+  font-weight: bold;
+  color: #065f46;
+}

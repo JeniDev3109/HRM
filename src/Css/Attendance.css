@@ -1,0 +1,123 @@
+/* Make the outer background pink and center content */
+.page-wrapper {
+  background-color: white;
+  min-height: 50vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  
+}
+
+.attendance-logo {
+  width: 225px;
+  /* margin-right: auto; */
+  margin-left: 5px;
+  margin-top: 5px;
+  height: 65px;
+}
+
+/* Existing container styling */
+.attendance-container {
+  width: 60%;
+  height: auto;
+  padding: 20px;
+  background: #a9d0e7 !important;
+  border-radius: 16px;
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(8px);
+font-family: 'Roboto', sans-serif; /* ✅ Professional body font */
+}
+
+.attendance-container h2 {
+  text-align: center;
+  margin-bottom: 10px;
+  color: #141010;
+  font-size: 30px;
+  font-weight: bold;
+  font-family: 'Poppins', sans-serif; /* ✅ Stylish headings */
+}
+
+.digital-clock {
+  text-align: center;
+  font-size: 26px;
+  font-weight: bold;
+  color: #0c6efc;
+  margin-bottom: 35px;
+ font-family: 'Courier Prime', monospace; /* ✅ Cleaner monospace */}
+
+.message {
+  text-align: center;
+  color: green;
+  font-weight: 500;
+  margin-bottom: 15px;
+}
+
+.form-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 30px;
+  margin-bottom: 30px;
+}
+
+.form {
+  flex: 1;
+  min-width: 300px;
+  background: #f0f6ff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.05);
+}
+
+.form h3 {
+  margin-bottom: 15px;
+  color: #333;
+  font-size: 20px;
+}
+
+.form input {
+  width: 95%;
+  padding: 10px 12px;
+  margin-bottom: 15px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 14px;
+}
+
+.form button {
+  width: 100%;
+  background-color: #0c6efc;
+  color: white;
+  border: none;
+  padding: 12px;
+  border-radius: 8px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+}
+
+.form button:hover {
+  background-color: #0047ab;
+}
+
+.logged-user {
+  font-weight: 500;
+  margin-bottom: 10px;
+  color: #036095;
+}
+
+
+
+
+@media (max-width: 768px) {
+  .form-container {
+    flex-direction: column;
+  }
+
+  .form {
+    width: 100%;
+  }
+
+
+}

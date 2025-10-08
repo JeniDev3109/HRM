@@ -1,0 +1,49 @@
+.settlement-card {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.settlement-title {
+  text-align: center;
+  margin-bottom: 0px;
+  color: #004e92; /* Brand Blue */
+}
+
+.settlement-logo {
+  width: 200px;
+  margin-left: 5px;
+  margin-top: 5px;
+  height: 60px;
+}
+
+.settlement-table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.settlement-table .ant-table-thead > tr > th {
+  background-color: #004e92;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+}
+
+.settlement-table .ant-table-tbody > tr > td {
+  text-align: center;
+  padding: 10px;
+}
+
+.settlement-download-btn {
+  background-color: #0a82ea !important;
+  border-color: #004e92 !important;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.settlement-download-btn:hover {
+  background-color: red !important;
+  border-color: #004e92 !important;
+}

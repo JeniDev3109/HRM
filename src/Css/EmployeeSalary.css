@@ -1,0 +1,66 @@
+
+/* Card container */
+.salary-card {
+  margin: 20px;
+  padding: 20px;
+  border-radius: 10px;
+  background: #ffffff;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+/* Page title */
+.salary-title {
+  text-align: center;
+  margin-bottom: 0px;
+  color: #004e92; /* Brand Blue */
+}
+
+.salary-logo {
+  width: 200px;
+  /* margin-right: auto; */
+  margin-left: 5px;
+  margin-top: 5px;
+  height: 60px;
+}
+
+
+/* Table styling */
+.salary-table {
+  border-radius: 8px;
+  overflow: hidden; /* Rounded corners for header */
+}
+
+/* Ant Design table header */
+.salary-table .ant-table-thead > tr > th {
+  background-color: #004e92;
+  color: #fff;
+  font-weight: bold;
+  text-align: center;
+}
+
+/* Table rows */
+.salary-table .ant-table-tbody > tr > td {
+  text-align: center;
+  padding: 10px;
+}
+
+/* Button styling */
+.salary-download-btn {
+  background-color: #0a82ea !important;
+  border-color: #004e92 !important;
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.salary-download-btn:hover {
+  background-color: red !important;
+  border-color: #004e92 !important;
+}
+
+/* Table header with pink background */
+.salary-table .ant-table-thead > tr > th {
+  background-color: #004e92 !important; /* Light pink */
+  color: #fff; /* Text color black for readability */
+  font-weight: bold;
+  text-align: center;
+}
