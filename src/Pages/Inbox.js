@@ -2,9 +2,13 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../Css/Inbox.css";
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
+import { useNavigate } from 'react-router-dom';
+
 
 
 const Inbox = () => {
+    const navigate = useNavigate();
+  
   const [requests, setRequests] = useState([]);
   const [message, setMessage] = useState("");
 

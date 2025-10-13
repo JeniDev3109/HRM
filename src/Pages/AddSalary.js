@@ -3,6 +3,7 @@ import React, { useState } from "react";
 import axios from "axios";
 import "../Css/AddSalary.css";
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
+import { useNavigate } from 'react-router-dom';
 
 
 const AddSalary = () => {
@@ -21,6 +22,8 @@ const AddSalary = () => {
     daysPayable: "",
     lop: "",
   });
+
+  const navigate = useNavigate();
 
   const [result, setResult] = useState(null);
 

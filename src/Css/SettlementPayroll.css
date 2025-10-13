@@ -1,4 +1,4 @@
-.settlement-card {
+/* .settlement-card {
   margin: 20px;
   padding: 20px;
   border-radius: 10px;
@@ -9,7 +9,7 @@
 .settlement-title {
   text-align: center;
   margin-bottom: 0px;
-  color: #004e92; /* Brand Blue */
+  color: #004e92; 
 }
 
 .settlement-logo {
@@ -46,4 +46,4 @@
 .settlement-download-btn:hover {
   background-color: red !important;
   border-color: #004e92 !important;
-}
+} */

@@ -9,11 +9,15 @@ import logo from "../assets/RedcloudLOGO.png"; // ✅ Your company logo
 import Signature from "../assets/Signature.png";
 import "../Css/EmployeeSalary.css";  // ✅ Import CSS
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
+import { useNavigate } from 'react-router-dom';
+
 
 
 const { Title, Text } = Typography;
 
 const EmployeeSalary = () => {
+    const navigate = useNavigate();
+  
   const [salaries, setSalaries] = useState([]);
   const [loading, setLoading] = useState(false);
 

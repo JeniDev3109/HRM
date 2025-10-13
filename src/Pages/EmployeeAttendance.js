@@ -2,9 +2,14 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../Css/AttendanceDetails.css";
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
+import { useNavigate } from 'react-router-dom';
+
 
 
 function EmployeeAttendance() {
+
+    const navigate = useNavigate();
+  
   const [records, setRecords] = useState([]);
   const empId = localStorage.getItem("empId"); // from login
 

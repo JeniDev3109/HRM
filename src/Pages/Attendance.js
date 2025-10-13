@@ -2,9 +2,14 @@ import React, { useEffect, useState } from "react";
 import axios from "axios";
 import "../Css/Attendance.css";
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
+import { useNavigate } from 'react-router-dom';
+
 
 
 function Attendance() {
+
+    const navigate = useNavigate();
+  
   const [form, setForm] = useState({ empId: "", name: "", date: "", checkIn: "" });
   const [checkoutForm, setCheckoutForm] = useState({ empId: "", name: "", date: "", checkOut: "" });
   const [message, setMessage] = useState("");
