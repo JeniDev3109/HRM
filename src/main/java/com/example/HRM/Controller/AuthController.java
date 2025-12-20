@@ -62,28 +62,28 @@ public class AuthController {
 
     @PostMapping("/complete-register")
     public ResponseEntity<?> registerNewUser(
-            @RequestParam("username") String username,
-            @RequestParam("password") String password,
-            @RequestParam("empId") String empId,
+            @RequestParam(value = "username", required = false) String username,
+            @RequestParam(value = "password", required = false) String password,
+            @RequestParam(value = "empId", required = false) String empId,
             @RequestParam("firstName") String firstName,
             @RequestParam("lastName") String lastName,
             @RequestParam("dob") String dob,
-            @RequestParam("officialMailId") String officialMailId,
-            @RequestParam("designation") String designation,
-            @RequestParam("role") String role,
+            @RequestParam(value = "officialMailId", required = false) String officialMailId,
+            @RequestParam(value = "designation", required = false) String designation,
+            @RequestParam(value = "role", required = false) String role,
             @RequestParam("mobileNumber") String mobileNumber,
             @RequestParam("location") String location,
             @RequestParam("presentAddress") String presentAddress,
             @RequestParam("permanentAddress") String permanentAddress,
-            @RequestParam("reportingManager") String reportingManager,
+            @RequestParam(value = "reportingManager", required = false) String reportingManager,
             @RequestParam("gender") String gender,
             @RequestParam("salutation") String salutation,
-            @RequestParam(value = "age", required = false) Integer age,
+            @RequestParam(value = "age") Integer age,
 //            @RequestParam(value = "dob", required = false)
 //            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dob,
             @RequestParam("bloodGroup") String bloodGroup,
             @RequestParam("maritalStatus") String maritalStatus,
-            @RequestParam("emergencyContactPerson") String emergencyContactPerson,
+//            @RequestParam("emergencyContactPerson") String emergencyContactPerson,
             @RequestParam("emergencyContactNumber") String emergencyContactNumber,
             @RequestParam("fatherName") String fatherName,
             @RequestParam("motherName") String motherName,
@@ -91,18 +91,65 @@ public class AuthController {
             @RequestParam("aadharNumber") String aadharNumber,
             @RequestParam("panNumber") String panNumber,
             @RequestParam("personalMailId") String personalMailId,
+
             @RequestParam("sslcSchoolName") String sslcSchoolName,
+
+            // SSLC
+//            @RequestParam("sslcSchoolName") String sslcSchoolName,
+//            @RequestParam("sslcBoard") String sslcBoard,
+//            @RequestParam("sslcYearOfPassing") String sslcYearOfPassing,
+//            @RequestParam("sslcPercentage") String sslcPercentage,
+//            @RequestParam("sslcLocation") String sslcLocation,
+//            @RequestParam("sslcState") String sslcState,
+
             @RequestParam("sslcYearOfPassing") String sslcYearOfPassing,
+
+
+            // HSC
+//            @RequestParam("hscSchoolName") String hscSchoolName,
+//            @RequestParam("hscBoard") String hscBoard,
+//            @RequestParam("hscYearOfPassing") String hscYearOfPassing,
+//            @RequestParam("hscPercentage") String hscPercentage,
+//            @RequestParam("hscLocation") String hscLocation,
+//            @RequestParam("hscState") String hscState,
+
+
             @RequestParam("hscSchoolName") String hscSchoolName,
+
             @RequestParam("hscYearOfPassing") String hscYearOfPassing,
+
+
+            // UG
+//            @RequestParam("ugDegree") String ugDegree,
+//            @RequestParam("ugStream") String ugStream,
+//            @RequestParam("ugCollegeName") String ugCollegeName,
+//            @RequestParam("ugUniversity") String ugUniversity,
+//            @RequestParam("ugYearOfPassing") String ugYearOfPassing,
+//            @RequestParam("ugCgpa") String ugCgpa,
+
+
             @RequestParam("ugDegree") String ugDegree,
             @RequestParam("ugStream") String ugStream,
+
             @RequestParam("ugYearOfPassing") String ugYearOfPassing,
             @RequestParam("ugCgpa") String ugCgpa,
+
+
+            // PG
+//            @RequestParam("pgDegree") String pgDegree,
+//            @RequestParam("pgStream") String pgStream,
+//            @RequestParam("pgCollegeName") String pgCollegeName,
+//            @RequestParam("pgUniversity") String pgUniversity,
+//            @RequestParam("pgYearOfPassing") String pgYearOfPassing,
+//            @RequestParam("pgCgpa") String pgCgpa,
+
+
             @RequestParam("pgDegree") String pgDegree,
             @RequestParam("pgStream") String pgStream,
+
             @RequestParam("pgYearOfPassing") String pgYearOfPassing,
             @RequestParam("pgCgpa") String pgCgpa,
+
             @RequestParam("overallExperience") String overallExperience,
             @RequestParam("previousCompanyName") String previousCompanyName,
             @RequestParam("previousOrgEmploymentDuration") String previousOrgEmploymentDuration,
@@ -133,7 +180,7 @@ public class AuthController {
             request.setAge(age);
             request.setBloodGroup(bloodGroup);
             request.setMaritalStatus(maritalStatus);
-            request.setEmergencyContactPerson(emergencyContactPerson);
+//            request.setEmergencyContactPerson(emergencyContactPerson);
             request.setEmergencyContactNumber(emergencyContactNumber);
             request.setFatherName(fatherName);
             request.setMotherName(motherName);
@@ -141,18 +188,58 @@ public class AuthController {
             request.setAadharNumber(aadharNumber);
             request.setPanNumber(panNumber);
             request.setPersonalMailId(personalMailId);
+
             request.setSslcSchoolName(sslcSchoolName);
             request.setSslcYearOfPassing(sslcYearOfPassing);
+
+            // SSLC
+//            request.setSslcSchoolName(sslcSchoolName);
+//            request.setSslcBoard(sslcBoard);
+//            request.setSslcYearOfPassing(sslcYearOfPassing);
+//            request.setSslcPercentage(sslcPercentage);
+//            request.setSslcLocation(sslcLocation);
+//            request.setSslcState(sslcState);
+
+
             request.setHscSchoolName(hscSchoolName);
             request.setHscYearOfPassing(hscYearOfPassing);
+
+            // HSC
+//            request.setHscSchoolName(hscSchoolName);
+//            request.setHscBoard(hscBoard);
+//            request.setHscYearOfPassing(hscYearOfPassing);
+//            request.setHscPercentage(hscPercentage);
+//            request.setHscLocation(hscLocation);
+//            request.setHscState(hscState);
+
             request.setUgDegree(ugDegree);
             request.setUgStream(ugStream);
             request.setUgYearOfPassing(ugYearOfPassing);
             request.setUgCgpa(ugCgpa);
+
+            // UG
+//            request.setUgDegree(ugDegree);
+//            request.setUgStream(ugStream);
+//            request.setUgCollegeName(ugCollegeName);
+//            request.setUgUniversity(ugUniversity);
+//            request.setUgYearOfPassing(ugYearOfPassing);
+//            request.setUgCgpa(ugCgpa);
+
+
             request.setPgDegree(pgDegree);
             request.setPgStream(pgStream);
             request.setPgYearOfPassing(pgYearOfPassing);
             request.setPgCgpa(pgCgpa);
+
+            // PG
+//            request.setPgDegree(pgDegree);
+//            request.setPgStream(pgStream);
+//            request.setPgCollegeName(pgCollegeName);
+//            request.setPgUniversity(pgUniversity);
+//            request.setPgYearOfPassing(pgYearOfPassing);
+//            request.setPgCgpa(pgCgpa);
+
+
             request.setOverallExperience(overallExperience);
             request.setPreviousCompanyName(previousCompanyName);
             request.setPreviousOrgEmploymentDuration(previousOrgEmploymentDuration);

@@ -136,7 +136,7 @@ public class AuthService {
         personal.setAge(req.getAge());
         personal.setBloodGroup(req.getBloodGroup());
         personal.setMaritalStatus(req.getMaritalStatus());
-        personal.setEmergencyContactPerson(req.getEmergencyContactPerson());
+//        personal.setEmergencyContactPerson(req.getEmergencyContactPerson());
         personal.setEmergencyContactNumber(req.getEmergencyContactNumber());
         personal.setFatherName(req.getFatherName());
         personal.setMotherName(req.getMotherName());
@@ -151,16 +151,32 @@ public class AuthService {
         QualificationDetails qualification = new QualificationDetails();
         qualification.setUser(user);
         qualification.setEmpId(req.getEmpId());
+
         qualification.setSslcSchoolName(req.getSslcSchoolName());
+//        qualification.setSslcBoard(req.getSslcBoard());
         qualification.setSslcYearOfPassing(req.getSslcYearOfPassing());
+//        qualification.setSslcPercentage(req.getSslcPercentage());
+//        qualification.setSslcLocation(req.getSslcLocation());
+//        qualification.setSslcState(req.getSslcState());
+
         qualification.setHscSchoolName(req.getHscSchoolName());
+//        qualification.setHscBoard(req.getHscBoard());
         qualification.setHscYearOfPassing(req.getHscYearOfPassing());
+//        qualification.setHscPercentage(req.getHscPercentage());
+//        qualification.setHscLocation(req.getHscLocation());
+//        qualification.setHscState(req.getHscState());
+
         qualification.setUgDegree(req.getUgDegree());
         qualification.setUgStream(req.getUgStream());
+//        qualification.setUgCollegeName(req.getUgCollegeName());
+//        qualification.setUgUniversity(req.getUgUniversity());
         qualification.setUgYearOfPassing(req.getUgYearOfPassing());
         qualification.setUgCgpa(req.getUgCgpa());
+
         qualification.setPgDegree(req.getPgDegree());
         qualification.setPgStream(req.getPgStream());
+//        qualification.setPgCollegeName(req.getPgCollegeName());
+//        qualification.setPgUniversity(req.getPgUniversity());
         qualification.setPgYearOfPassing(req.getPgYearOfPassing());
         qualification.setPgCgpa(req.getPgCgpa());
 

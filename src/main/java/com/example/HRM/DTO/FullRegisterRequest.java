@@ -32,7 +32,7 @@ public class FullRegisterRequest {
     private int age;
     private String bloodGroup;
     private String maritalStatus;
-    private String emergencyContactPerson;
+//    private String emergencyContactPerson;
     private String emergencyContactNumber;
     private String fatherName;
     private String motherName;
@@ -42,16 +42,41 @@ public class FullRegisterRequest {
     private String personalMailId;
 
     // Qualification details
+
+    //SSLC
+
     private String sslcSchoolName;
+//    private String sslcBoard;
     private String sslcYearOfPassing;
+//    private String sslcPercentage;
+//    private String sslcLocation;
+//    private String sslcState;
+
+
+    //HSLC
+
     private String hscSchoolName;
+//    private String hscBoard;
     private String hscYearOfPassing;
+//    private String hscPercentage;
+//    private String hscLocation;
+//    private String hscState;
+
+    //UG Degree
+
     private String ugDegree;
     private String ugStream;
+//    private String ugCollegeName;
+//    private String ugUniversity;
     private String ugYearOfPassing;
     private String ugCgpa;
+
+    //PG Degree
+
     private String pgDegree;
     private String pgStream;
+//    private String pgCollegeName;
+//    private String pgUniversity;
     private String pgYearOfPassing;
     private String pgCgpa;
 

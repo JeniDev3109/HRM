@@ -33,7 +33,7 @@ public class PersonalDetails {
     private String username;
     private String bloodGroup;
     private String maritalStatus;
-    private String emergencyContactPerson;
+//    private String emergencyContactPerson;
     private String emergencyContactNumber;
     private String fatherName;
     private String motherName;

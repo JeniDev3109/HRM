@@ -62,7 +62,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         dto.setUanNumber(personalDetails.getUanNumber());
         dto.setOfficialMailId(personalDetails.getOfficialMailId());
         dto.setEmergencyContactNumber(personalDetails.getEmergencyContactNumber());
-        dto.setEmergencyContactPerson(personalDetails.getEmergencyContactPerson());
+//        dto.setEmergencyContactPerson(personalDetails.getEmergencyContactPerson());
         dto.setFatherName(personalDetails.getFatherName());
         dto.setMotherName(personalDetails.getMotherName());
         dto.setMobileNumber(personalDetails.getMobileNumber());
@@ -152,7 +152,7 @@ public class EmployeeServiceImpl implements EmployeeService {
         entity.setAge(dto.getAge());
         entity.setBloodGroup(dto.getBloodGroup());
         entity.setMaritalStatus(dto.getMaritalStatus());
-        entity.setEmergencyContactPerson(dto.getEmergencyContactPerson());
+//        entity.setEmergencyContactPerson(dto.getEmergencyContactPerson());
         entity.setEmergencyContactNumber(dto.getEmergencyContactNumber());
         entity.setFatherName(dto.getFatherName());
         entity.setMotherName(dto.getMotherName());
