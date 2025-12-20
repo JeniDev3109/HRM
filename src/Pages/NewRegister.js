@@ -1,8 +1,9 @@
 // src/Pages/NewRegister.js
 import React, { useState } from "react";
-import { Row, Col, Input, Button, Tabs, Upload, message, DatePicker } from "antd";
+import { Row, Col, Input, Button, Tabs, Upload, message, DatePicker, Select } from "antd";
 import { UploadOutlined } from "@ant-design/icons";
 import axios from "axios";
+import RedcloudLOGO from '../assets/RedcloudLOGO.png'; // ✅ import your logo
 import "../Css/PersonalDetails.css";
 import "../Css/QualificationDetails.css";
 import "../Css/ExperienceDetails.css";
@@ -23,6 +24,7 @@ const NewRegister = () => {
     gender: "",
     dob: "",
     age: "",
+    maritalStatus: "",
     presentAddress: "",
     permanentAddress: "",
     mobileNumber: "",
@@ -32,7 +34,7 @@ const NewRegister = () => {
     role: "",
     location: "",
     reportingManager: "",
-    emergencyContactPerson: "",
+    // emergencyContactPerson: "",
     emergencyContactNumber: "",
     fatherName: "",
     motherName: "",
@@ -68,8 +70,37 @@ const NewRegister = () => {
     setFormData({ ...formData, [key]: e.target.value });
   };
 
+  //Date of Birth
+
+  // const onDateChange = (key) => (date, dateString) => {
+  //   setFormData({ ...formData, [key]: dateString });
+  // };
+
   const onDateChange = (key) => (date, dateString) => {
-    setFormData({ ...formData, [key]: dateString });
+    if (key === "dob") {
+      if (date) {
+        const today = new Date();
+        const birthDate = new Date(dateString);
+
+        let age = today.getFullYear() - birthDate.getFullYear();
+        const monthDiff = today.getMonth() - birthDate.getMonth();
+
+        if (
+          monthDiff < 0 ||
+          (monthDiff === 0 && today.getDate() < birthDate.getDate())
+        ) {
+          age--;
+        }
+
+        setFormData({
+          ...formData,
+          dob: dateString,
+          age: age.toString(),
+        });
+      }
+    } else {
+      setFormData({ ...formData, [key]: dateString });
+    }
   };
 
   // Upload → keep file object in state
@@ -79,21 +110,21 @@ const NewRegister = () => {
 
   // Validation
   const isPersonalComplete = () => {
-    const required = ["username", "password"];
+    const required = ["username", "password", "firstName", "lastName", "salutation", "gender", "age", "presentAddress", "permanentAddress", "mobileNumber", "personalMailId", "location", "emergencyContactNumber", "fatherName", "motherName", "aadharNumber", "panNumber", "uanNUmber"];
     return required.every((f) => formData[f] && formData[f].toString().trim() !== "");
   };
 
   const isQualificationComplete = () => {
-    const required = ["sslcSchoolName"];
+    const required = ["sslcSchoolName", "sslcYearOfPassing", "hscSchoolName", "hscYearOfPassing", "ugDegree", "ugStream", "ugYearOfPassing", "ugCgpa", "pgDegree", "pgStream", "pgYearOfPassing", "pgCgpa"];
     return required.every((f) => formData[f] && formData[f].toString().trim() !== "");
   };
 
   const isExperienceComplete = () => {
-    const required = ["overallExperience"];
+    const required = ["overallExperience", "previousCompanyName", "previousOrgEmploymentDuration", "previousOrgJoiningDate", "previousOrgRelievingDate", "previousOrgDesignation"];
     return required.every((f) => formData[f] && formData[f].toString().trim() !== "");
   };
 
-  const allComplete = isPersonalComplete() && isQualificationComplete() && isExperienceComplete();
+  //const allComplete = isPersonalComplete() && isQualificationComplete() && isExperienceComplete();
 
   const submit = async () => {
     try {
@@ -104,12 +135,12 @@ const NewRegister = () => {
         }
       });
 
-      const res = await axios.post("http://localhost:8080/api/inbox/submit", 
-        data, 
+      const res = await axios.post("http://localhost:8080/api/inbox/submit",
+        data,
         //{
-      //   headers: { "Content-Type": "multipart/form-data" },
-      // }
-    );
+        //   headers: { "Content-Type": "multipart/form-data" },
+        // }
+      );
 
       message.success(res.data.message || "Registration successful!");
     } catch (e) {
@@ -123,54 +154,141 @@ const NewRegister = () => {
       <div className="input-container-personal">
         <label className="input-label-personal">
           {label} {required && <span style={{ color: "red" }}>*</span>}
-          </label>
+        </label>
         <Input value={formData[key] || ""} onChange={onChange(key)} readOnly={readOnly} />
       </div>
     </Col>
   );
 
   return (
-    <div className="personal-details-form" style={{ padding: 20 }}>
-      <h2 style={{ marginBottom: 20 }}>New Employee Registration</h2>
+    <div className="personal-details-form" style={{ padding: 70 }}>
+
+      <img src={RedcloudLOGO}
+        alt="Logo"
+        className="login-logo"
+        onClick={() => navigate('/')}
+      />
+
+      <h2 style={{ marginBottom: 20, fontSize: 33 }}>New Employee Registration</h2>
       <Tabs defaultActiveKey="1">
         {/* Personal Tab */}
         <TabPane tab="Personal Details" key="1">
           <Row gutter={[16, 16]}>
             {renderInput("Username", "username")}
             {renderInput("Password", "password")}
-            {renderInput("Employee ID", "empId")}
+            {renderInput("Employee ID", "empId", false, false)}
+
+             <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  Salutation <span style={{ color: "red" }}>*</span>
+                </label>
+                <Select
+                  style={{ width: "100%" }}
+                  value={formData.salutation}
+                  onChange={(value) => setFormData({ ...formData, salutation: value })}
+                  placeholder="Select salutation"
+                >
+                  <Select.Option value="Mr">Mr</Select.Option>
+                  <Select.Option value="Miss">Miss</Select.Option>
+                  <Select.Option value="Mrs">Mrs</Select.Option>
+                </Select>
+              </div>
+            </Col>
+            
             {renderInput("First Name", "firstName")}
             {renderInput("Last Name", "lastName")}
-            {renderInput("Salutation", "salutation")}
-            {renderInput("Gender", "gender")}
+            {/* {renderInput("Salutation", "salutation")} */}
+
+           
+
+            {/* {renderInput("Gender", "gender")} */}
+
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  Gender <span style={{ color: "red" }}>*</span>
+                </label>
+                <Select
+                  style={{ width: "100%" }}
+                  value={formData.gender}
+                  onChange={(value) => setFormData({ ...formData, gender: value })}
+                  placeholder="Select Gender"
+                >
+                  <Select.Option value="Male">Male</Select.Option>
+                  <Select.Option value="Female">Female</Select.Option>
+                  <Select.Option value="Transgender">Transgender</Select.Option>
+                </Select>
+              </div>
+            </Col>
+
             <Col span={8}>
               <div className="input-container-personal">
                 <label className="input-label-personal">
                   Date of Birth
                   <span style={{ color: "red" }}>*</span>
-                  </label>
+                </label>
                 <DatePicker style={{ width: "100%" }} onChange={onDateChange("dob")} />
               </div>
             </Col>
+
             {renderInput("Age", "age")}
+
+            <div style={{
+              width: "100%",
+              height: "1px",
+              backgroundColor: "#d9d9d9",
+              margin: "20px 0"
+            }} />
+
+
             {renderInput("Blood Group", "bloodGroup")}
-            {renderInput("Marital Status", "maritalStatus")}
+            {/* {renderInput("Marital Status", "maritalStatus")} */}
+
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  Marital Status <span style={{ color: "red" }}>*</span>
+                </label>
+                <Select
+                  style={{ width: "100%" }}
+                  value={formData.maritalStatus}
+                  onChange={(value) => setFormData({ ...formData, maritalStatus: value })}
+                  placeholder="Select MaritalStatus"
+                >
+                  <Select.Option value="Married">Married</Select.Option>
+                  <Select.Option value="Single">Single</Select.Option>
+                </Select>
+              </div>
+            </Col>
+
+
             {renderInput("Present Address", "presentAddress")}
             {renderInput("Permanent Address", "permanentAddress")}
-            {renderInput("Mobile Number", "mobileNumber")}
-            {renderInput("Official Mail ID", "officialMailId")}
-            {renderInput("Personal Mail ID", "personalMailId")}
-            {renderInput("Designation", "designation")}
-            {renderInput("Role", "role")}
-            {renderInput("Location", "location")}
-            {renderInput("Reporting Manager", "reportingManager")}
-            {renderInput("Emergency Contact Person", "emergencyContactPerson")}
-            {renderInput("Emergency Contact Number", "emergencyContactNumber")}
             {renderInput("Father's Name", "fatherName")}
             {renderInput("Mother's Name", "motherName")}
+            {renderInput("Mobile Number", "mobileNumber")}
             {renderInput("Aadhar Number", "aadharNumber")}
             {renderInput("PAN Number", "panNumber")}
             {renderInput("UAN Number", "uanNumber")}
+            {renderInput("Personal Mail ID", "personalMailId")}
+
+
+            <div style={{
+              width: "100%",
+              height: "0.5px",
+              backgroundColor: "#d9d9d9",
+              margin: "20px 0"
+            }} />
+
+
+            {renderInput("Location", "location")}
+            {renderInput("Emergency Contact Number", "emergencyContactNumber")}
+            {/* {renderInput("Emergency Contact Person", "emergencyContactPerson")} */}
+            {renderInput("Official Mail ID", "officialMailId", false, false)}
+            {renderInput("Reporting Manager", "reportingManager", false, false)}
+            {renderInput("Designation", "designation", false, false)}
+            {renderInput("Role", "role", false, false)}
             <Col span={8}>
               <div className="input-container-personal">
                 <label className="input-label-personal">Profile Image</label>
@@ -186,16 +304,79 @@ const NewRegister = () => {
         <TabPane tab="Qualification Details" key="2">
           <Row gutter={[16, 16]}>
             {renderInput("SSLC School Name", "sslcSchoolName")}
-            {renderInput("SSLC Year of Passing", "sslcYearOfPassing")}
-            {renderInput("HSC School Name", "hscSchoolName")}
-            {renderInput("HSC Year of Passing", "hscYearOfPassing")}
             {renderInput("UG Degree", "ugDegree")}
-            {renderInput("UG Stream", "ugStream")}
-            {renderInput("UG Year of Passing", "ugYearOfPassing")}
-            {renderInput("UG CGPA", "ugCgpa")}
             {renderInput("PG Degree", "pgDegree")}
+
+            {/* {renderInput("SSLC Year of Passing", "sslcYearOfPassing")} */}
+
+            {/* SSLC Year Picker */}
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  SSLC Year of Passing <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  picker="year"
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("sslcYearOfPassing")}
+                />
+              </div>
+            </Col>
+
+
+            {renderInput("UG Stream", "ugStream")}
             {renderInput("PG Stream", "pgStream")}
-            {renderInput("PG Year of Passing", "pgYearOfPassing")}
+            {renderInput("HSC School Name", "hscSchoolName")}
+
+
+            {/* {renderInput("UG Year of Passing", "ugYearOfPassing")} */}
+
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  UG Year of Passing <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  picker="year"
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("ugYearOfPassing")}
+                />
+              </div>
+            </Col>
+
+            {/* {renderInput("PG Year of Passing", "pgYearOfPassing")} */}
+
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  PG Year of Passing <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  picker="year"
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("pgYearOfPassing")}
+                />
+              </div>
+            </Col>
+
+            {/* {renderInput("HSC Year of Passing", "hscYearOfPassing")} */}
+
+            {/* HSC Year Picker */}
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  HSC Year of Passing <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  picker="year"
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("hscYearOfPassing")}
+                />
+              </div>
+            </Col>
+
+
+            {renderInput("UG CGPA", "ugCgpa")}
             {renderInput("PG CGPA", "pgCgpa")}
           </Row>
         </TabPane>
@@ -204,16 +385,45 @@ const NewRegister = () => {
         <TabPane tab="Experience Details" key="3">
           <Row gutter={[16, 16]}>
             {renderInput("Overall Experience", "overallExperience")}
-            {renderInput("Previous Company Name", "previousCompanyName")}
+            {/* {renderInput("Previous Org Joining Date", "previousOrgJoiningDate")} */}
+
+            {/* Joining Date */}
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  Previous Org Joining Date <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("previousOrgJoiningDate")}
+                />
+              </div>
+            </Col>
+
             {renderInput("Previous Org Employment Duration", "previousOrgEmploymentDuration")}
-            {renderInput("Previous Org Joining Date", "previousOrgJoiningDate")}
-            {renderInput("Previous Org Relieving Date", "previousOrgRelievingDate")}
+            {renderInput("Previous Company Name", "previousCompanyName")}
+            {/* {renderInput("Previous Org Relieving Date", "previousOrgRelievingDate")} */}
+
+            {/* Relieving Date */}
+            <Col span={8}>
+              <div className="input-container-personal">
+                <label className="input-label-personal">
+                  Previous Org Relieving Date <span style={{ color: "red" }}>*</span>
+                </label>
+                <DatePicker
+                  style={{ width: "100%" }}
+                  onChange={onDateChange("previousOrgRelievingDate")}
+                />
+              </div>
+            </Col>
+
+
             {renderInput("Previous Org Designation", "previousOrgDesignation")}
           </Row>
         </TabPane>
       </Tabs>
 
-      <Button type="primary" onClick={submit} style={{ marginTop: 20 }} disabled={!allComplete}>
+      <Button type="primary" onClick={submit} style={{ marginTop: 20 }}>
         Register Employee
       </Button>
     </div>

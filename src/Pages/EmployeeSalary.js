@@ -7,6 +7,7 @@ import jsPDF from "jspdf";
 import autoTable from "jspdf-autotable"; // ✅ Correct import
 import logo from "../assets/RedcloudLOGO.png"; // ✅ Your company logo
 import Signature from "../assets/Signature.png";
+import SirSign from "../assets/SirSign.jpg";
 import "../Css/EmployeeSalary.css";  // ✅ Import CSS
 import RedcloudLOGO from '../assets/RedcloudLOGO.png';  // ✅ Import your logo
 import { useNavigate } from 'react-router-dom';
@@ -213,7 +214,7 @@ const EmployeeSalary = () => {
     );
 
     // Add signature image
-    doc.addImage(Signature, "PNG", 150, finalY + 8, 40, 20);
+    doc.addImage(SirSign, "PNG", 158, finalY + 8, 40, 20);
     doc.setFontSize(9);
     doc.text("Authorized Signatory", 160, finalY + 30);
 
